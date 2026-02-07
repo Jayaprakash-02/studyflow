@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow – Student Productivity</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Focus Mode Overlay -->
+    <div id="focus-mode" class="focus-mode hidden">
+      <button id="exit-focus" class="exit-focus-btn" aria-label="Exit focus mode">✕</button>
+      <div class="focus-timer-wrap">
+        <div id="focus-mode-timer" class="focus-mode-timer">25:00</div>
+        <div class="focus-mode-label">Focus Time</div>
+        <div class="focus-mode-controls">
+          <button id="focus-start" class="focus-btn">Start</button>
+          <button id="focus-pause" class="focus-btn" disabled>Pause</button>
+          <button id="focus-reset" class="focus-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">◇</span>
+        <span class="logo-text">StudyFlow</span>
+      </div>
+      <nav class="nav">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#timetable" class="nav-link" data-section="timetable">
+          <span class="nav-icon">📅</span>
+          <span>Timetable</span>
+        </a>
+        <a href="#tasks" class="nav-link" data-section="tasks">
+          <span class="nav-icon">✓</span>
+          <span>Tasks</span>
+        </a>
+        <a href="#pomodoro" class="nav-link" data-section="pomodoro">
+          <span class="nav-icon">🍅</span>
+          <span>Pomodoro</span>
+        </a>
+        <a href="#study" class="nav-link" data-section="study">
+          <span class="nav-icon">📚</span>
+          <span>Study Tracker</span>
+        </a>
+        <a href="#notes" class="nav-link" data-section="notes">
+          <span class="nav-icon">📝</span>
+          <span>Notes</span>
+        </a>
+        <a href="#quotes" class="nav-link" data-section="quotes">
+          <span class="nav-icon">💜</span>
+          <span>Motivation</span>
+        </a>
+      </nav>
+      <button id="focus-mode-btn" class="focus-mode-trigger">
+        <span class="nav-icon">🎯</span>
+        <span>Focus Mode</span>
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section active">
+        <header class="section-header">
+          <h1>Dashboard</h1>
+          <p class="section-subtitle">Your productivity at a glance</p>
+        </header>
+        <div class="dashboard-grid">
+          <div class="card streak-card">
+            <div class="streak-visual">
+              <div class="streak-circle" id="streak-circle">
+                <span id="current-streak">0</span>
+                <span class="streak-unit">days</span>
+              </div>
+              <div class="streak-label">Current Streak</div>
+            </div>
+            <div class="streak-stats">
+              <div class="streak-stat">
+                <span class="streak-stat-value" id="best-streak">0</span>
+                <span class="streak-stat-label">Best Streak</span>
+              </div>
+              <div class="streak-fire" id="streak-fire">🔥</div>
+            </div>
+          </div>
+          <div class="card progress-card">
+            <h3>Daily Progress</h3>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="daily-progress-bar" style="width: 0%"></div>
+              </div>
+              <span class="progress-text" id="daily-progress-text">0 / 0 tasks completed</span>
+            </div>
+          </div>
+          <div class="card week-progress-card">
+            <h3>This Week</h3>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill week-fill" id="week-progress-bar" style="width: 0%"></div>
+              </div>
+              <span class="progress-text" id="week-progress-text">0 / 0 tasks</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timetable Section -->
+      <section id="timetable" class="section">
+        <header class="section-header">
+          <h1>Timetable</h1>
+          <p class="section-subtitle">Organize your classes by day</p>
+        </header>
+        <div class="timetable-actions">
+          <button id="add-class-btn" class="btn btn-primary">+ Add Class</button>
+        </div>
+        <div class="timetable-grid" id="timetable-grid">
+          <div class="day-column" data-day="monday">
+            <h4>Monday</h4>
+            <div class="class-slots" id="slots-monday"></div>
+          </div>
+          <div class="day-column" data-day="tuesday">
+            <h4>Tuesday</h4>
+            <div class="class-slots" id="slots-tuesday"></div>
+          </div>
+          <div class="day-column" data-day="wednesday">
+            <h4>Wednesday</h4>
+            <div class="class-slots" id="slots-wednesday"></div>
+          </div>
+          <div class="day-column" data-day="thursday">
+            <h4>Thursday</h4>
+            <div class="class-slots" id="slots-thursday"></div>
+          </div>
+          <div class="day-column" data-day="friday">
+            <h4>Friday</h4>
+            <div class="class-slots" id="slots-friday"></div>
+          </div>
+          <div class="day-column" data-day="saturday">
+            <h4>Saturday</h4>
+            <div class="class-slots" id="slots-saturday"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks Section -->
+      <section id="tasks" class="section">
+        <header class="section-header">
+          <h1>Tasks</h1>
+          <p class="section-subtitle">Manage today and this week</p>
+        </header>
+        <div class="tasks-layout">
+          <div class="card task-card">
+            <h3>Today's Tasks</h3>
+            <div class="task-input-row">
+              <input type="text" id="today-task-input" placeholder="Add a task for today..." class="task-input">
+              <button id="add-today-task" class="btn btn-small">Add</button>
+            </div>
+            <ul class="task-list" id="today-tasks-list"></ul>
+          </div>
+          <div class="card task-card">
+            <h3>This Week's Tasks</h3>
+            <div class="task-input-row">
+              <input type="text" id="week-task-input" placeholder="Add a task for this week..." class="task-input">
+              <button id="add-week-task" class="btn btn-small">Add</button>
+            </div>
+            <ul class="task-list" id="week-tasks-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pomodoro Section -->
+      <section id="pomodoro" class="section">
+        <header class="section-header">
+          <h1>Pomodoro Timer</h1>
+          <p class="section-subtitle">Focus and take breaks</p>
+        </header>
+        <div class="pomodoro-card card">
+          <div class="pomodoro-mode-tabs">
+            <button class="mode-tab active" data-mode="focus">Focus</button>
+            <button class="mode-tab" data-mode="break">Break</button>
+          </div>
+          <div class="pomodoro-display" id="pomodoro-display">25:00</div>
+          <div class="pomodoro-label" id="pomodoro-label">Focus Time</div>
+          <div class="pomodoro-controls">
+            <button id="pomodoro-start" class="btn btn-accent">Start</button>
+            <button id="pomodoro-pause" class="btn btn-secondary" disabled>Pause</button>
+            <button id="pomodoro-reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Study Tracker Section -->
+      <section id="study" class="section">
+        <header class="section-header">
+          <h1>Study Tracker</h1>
+          <p class="section-subtitle">Track progress by subject</p>
+        </header>
+        <div class="study-actions">
+          <input type="text" id="new-subject-input" placeholder="Add a subject..." class="task-input">
+          <button id="add-subject-btn" class="btn btn-primary">Add Subject</button>
+        </div>
+        <div class="study-cards" id="study-cards"></div>
+      </section>
+
+      <!-- Notes Section -->
+      <section id="notes" class="section">
+        <header class="section-header">
+          <h1>Notes</h1>
+          <p class="section-subtitle">Quick notes by subject</p>
+        </header>
+        <div class="notes-actions">
+          <input type="text" id="new-note-subject" placeholder="Subject name..." class="task-input">
+          <button id="add-note-card-btn" class="btn btn-primary">Add Note Card</button>
+        </div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </section>
+
+      <!-- Quotes Section -->
+      <section id="quotes" class="section">
+        <header class="section-header">
+          <h1>Motivation</h1>
+          <p class="section-subtitle">Stay inspired</p>
+        </header>
+        <div class="quotes-card card">
+          <div class="quote-content">
+            <p class="quote-text" id="quote-text">"The only way to do great work is to love what you do."</p>
+            <p class="quote-author" id="quote-author">— Steve Jobs</p>
+          </div>
+          <button id="next-quote" class="btn btn-ghost">Next quote</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Add/Edit Class -->
+  <div id="class-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="class-modal-title">Add Class</h3>
+      <form id="class-form">
+        <input type="hidden" id="class-edit-id">
+        <label>Subject</label>
+        <input type="text" id="class-subject" required placeholder="e.g. Mathematics">
+        <label>Day</label>
+        <select id="class-day">
+          <option value="monday">Monday</option>
+          <option value="tuesday">Tuesday</option>
+          <option value="wednesday">Wednesday</option>
+          <option value="thursday">Thursday</option>
+          <option value="friday">Friday</option>
+          <option value="saturday">Saturday</option>
+        </select>
+        <label>Start Time</label>
+        <input type="time" id="class-start" required>
+        <label>End Time</label>
+        <input type="time" id="class-end" required>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="class-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
